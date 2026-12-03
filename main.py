@@ -23,7 +23,7 @@ while True:
         case (1):
             print("-- You enter 1 to Display all employees")
             for  index, employee in enumerate(employees):
-                print(f"{index} ---> {employee['name']}")
+                print(f"{index}. {employee['name']}")
             if user_Opinion():
                 continue 
             else:
@@ -46,14 +46,47 @@ while True:
         case (3):
             print("-- You enter 3 to show Highest-paid employee")
             highest_paid = max(employees, key =lambda x : x['salary'])
-            print('Highest paid employee is: ',highest_paid['name'])
+            print('Highest paid employee is: ',highest_paid['name']," with Salary: ",highest_paid['salary'])
+            if user_Opinion():
+                continue 
+            else:
+                print('Thank You..!')
+                break
         
         case (4):
             print("-- You enter 4 to Filter by department")
+            map_emp = {}
+
+            for employee in employees:
+                if (employee['department'] not in map_emp): map_emp[employee['department']] = [employee['name']]
+                else: map_emp[employee['department']].append(employee['name'])
+            print("the list of employee by depertment is: ", map_emp)
+            if user_Opinion():
+                continue 
+            else:
+                print('Thank You..!')
+                break
+            
         case (5):
-            print("-- You enter 5 to Search employee")        
+            print("-- You enter 5 to Search employee")
+            emp_name = input("Enter The Name Of The Employee: ").strip().lower()
+            emp_list = []
+            for employee in employees:
+                if (emp_name in employee['name'].strip().lower()):
+                    emp_list.append(employee['name'])
+            if(emp_list):
+                for index, val in enumerate(emp_list):
+                    print(f"{index+1}. {val}")
+            else:
+                print("No Match Found !")
+            if user_Opinion():
+                continue 
+            else:
+                print('Thank You..!')
+                break
+            
         case (6):
-            print("-- You enter 6 to show Department statistics")        
+            print("-- You enter 6 to show Department statistics")
         case (7):
             print("-- You enter 7 to Export JSON")
         case (8):
