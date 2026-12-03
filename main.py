@@ -87,6 +87,11 @@ while True:
             
         case (6):
             print("-- You enter 6 to show Department statistics")
+            emp_list = []
+            emp_map = {"depertment":None, "employee":[], "average salary": 0}
+            for employee in employees:
+                if employee:
+                    print(employee)
         case (7):
             print("-- You enter 7 to Export JSON")
         case (8):
