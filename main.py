@@ -88,10 +88,22 @@ while True:
         case (6):
             print("-- You enter 6 to show Department statistics")
             emp_list = []
-            emp_map = {"depertment":None, "employee":[], "average salary": 0}
+            emp_map = {"department":None, "employee":[],"total_salary": 0, "total_employee": 0 ,"average_salary": 0}
             for employee in employees:
                 if employee:
-                    print(employee)
+                    if(any(emp.get("department") == employee['department'] for emp in emp_list)):
+                        print('dept -',employee['department'],'match')
+                        
+                    else:
+                        print('dept -',employee['department'],'not match')
+                        emp_map['depertment'] = employee['department']
+                        emp_map['total_salary'] += employee['salary']
+                        emp_map['total_employee'] += 1
+                        emp_map['average_salary'] += emp_map.get('total_salary') / emp_map.get('total_employee')
+                        emp_list.append(emp_map)
+            print('emp_list: ',emp_list)
+
+
         case (7):
             print("-- You enter 7 to Export JSON")
         case (8):
