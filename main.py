@@ -55,12 +55,12 @@ while True:
         
         case (4):
             print("-- You enter 4 to Filter by department")
-            map_emp = {}
+            emp_map = {}
 
             for employee in employees:
-                if (employee['department'] not in map_emp): map_emp[employee['department']] = [employee['name']]
-                else: map_emp[employee['department']].append(employee['name'])
-            print("the list of employee by depertment is: ", map_emp)
+                if (employee['department'] not in emp_map): emp_map[employee['department']] = [employee['name']]
+                else: emp_map[employee['department']].append(employee['name'])
+            print("the list of employee by depertment is: ", emp_map)
             if user_Opinion():
                 continue 
             else:
@@ -88,20 +88,22 @@ while True:
         case (6):
             print("-- You enter 6 to show Department statistics")
             emp_list = []
-            emp_map = {"department":None, "employee":[],"total_salary": 0, "total_employee": 0 ,"average_salary": 0}
+            emp_map = {"department":'', "employee":[],"total_salary": 0, "total_employee": 0 ,"average_salary": 0}
+
             for employee in employees:
-                if employee:
-                    if(any(emp.get("department") == employee['department'] for emp in emp_list)):
-                        print('dept -',employee['department'],'match')
-                        
-                    else:
-                        print('dept -',employee['department'],'not match')
-                        emp_map['depertment'] = employee['department']
-                        emp_map['total_salary'] += employee['salary']
-                        emp_map['total_employee'] += 1
-                        emp_map['average_salary'] += emp_map.get('total_salary') / emp_map.get('total_employee')
-                        emp_list.append(emp_map)
-            print('emp_list: ',emp_list)
+
+                if not emp_list:
+                    emp_map['department'] = employee['department']
+                    emp_map['total_salary'] = employee['salary']
+                    emp_map['total_employee'] = 1
+                    emp_list.append(emp_map)
+                    print(emp_list)
+
+                if any(emp.get("department") == employee["department"] for emp in emp_list):
+                    print(employee['department']," Department already exists")
+                else:
+                    print(employee['department']," New department")
+                      
 
 
         case (7):
